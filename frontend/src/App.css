@@ -1,0 +1,354 @@
+/* === ГЛОБАЛЬНЫЕ СТИЛИ И ПЕРЕМЕННЫЕ === */
+:root {
+  --primary: #2563eb;       /* Синий современный */
+  --primary-hover: #1d4ed8;
+  --bg-color: #f3f4f6;      /* Светло-серый фон страницы */
+  --card-bg: #ffffff;
+  --text-main: #1f2937;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  padding-top: 70px; /* Отступ сверху, равный высоте шапки */
+}
+
+/* === ОСНОВНОЙ ЛЭЙАУТ === */
+.container {
+  max-width: 1800px;
+  width: 95%;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+h1, h2, h3, h4, h5 {
+  margin-top: 0;
+  color: #111827;
+  font-weight: 700;
+}
+
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.5); 
+    cursor: pointer;    
+}
+
+/* === НАВИГАЦИЯ (ШАПКА) === */
+nav {
+  background: #1f2937;
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+nav b {
+  font-size: 1.5rem;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+nav a, nav button {
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+/* === КАРТОЧКИ И СЕТКА === */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* === ШИЛЬДИК НОМЕРА МАРШРУТА === */
+.route-badge {
+  display: inline-block;
+  background-color: var(--primary);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* === ФОРМЫ, ПОЛЯ ВВОДА, КНОПКИ === */
+.form-box {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+  margin-bottom: 30px;
+}
+
+input, select {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  padding: 12px 16px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: all 0.2s;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  width: auto; 
+}
+
+::placeholder {
+  color: #6b7280 !important;
+  opacity: 1; 
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.error-input {
+  border-color: var(--danger) !important;
+  background-color: #fff5f5 !important;
+}
+
+.err-msg {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: -8px;
+  margin-bottom: 10px;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.1s;
+  font-family: inherit;
+  font-size: 0.95rem;
+  gap: 5px;
+  background: var(--primary);
+  color: white;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+td button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+/* === ТАБЛИЦЫ === */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-top: 15px;
+}
+
+th {
+  background-color: #f9fafb;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background-color: #f9fafb;
+}
+
+/* === ВКЛАДКИ (TABS) === */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.tabs button {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 15px;
+}
+
+.tabs button:hover {
+  color: var(--primary) !important;
+  background: transparent !important;
+}
+
+.tabs button.active {
+  color: var(--primary) !important;
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+
+/* === СХЕМА МЕСТ === */
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.seat-btn {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.seat-btn:disabled, .seat-btn.taken {
+  background-color: #9ca3af !important;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.seat-btn.selected {
+    background-color: var(--primary) !important;
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* === МОДАЛЬНОЕ ОКНО === */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* === СТРАНИЦА АВТОРИЗАЦИИ === */
+.login-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100vh;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding-top: 0; /* Переопределяем отступ от шапки */
+}
+
+.login-card {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-box, .modal-content div[style*="display:flex"] {
+    flex-direction: column !important;
+  }
+  
+  .form-box > div, .modal-content > div > div {
+    width: 100% !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+    margin-top: 20px;
+  }
+}

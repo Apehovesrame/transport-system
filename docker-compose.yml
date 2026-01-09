@@ -1,0 +1,36 @@
+services:
+  # Веб-сервер Nginx
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8000:80"
+    volumes:
+      - ./backend:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+      - db
+
+  # Интерпретатор PHP
+  php:
+    build: ./backend
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      - db
+
+  # База данных PostgreSQL
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: passenger_transport
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:
